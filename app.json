@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Iron WorkForce",
+    "slug": "iron-workforce",
+    "version": "0.1.0",
+    "scheme": "ironworkforce",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "platforms": ["ios", "android"],
+    "ios": {
+      "bundleIdentifier": "com.farrukhmunir.ironworkforce",
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "com.farrukhmunir.ironworkforce"
+    },
+    "plugins": ["expo-router"]
+  }
+}
