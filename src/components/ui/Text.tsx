@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '700',
     color: colors.text,
-    marginBottom: spacing(sm) as unknown as number,
+    marginBottom: 8,
   },
   body: {
     fontSize: 15,
