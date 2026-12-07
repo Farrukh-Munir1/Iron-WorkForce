@@ -9,10 +9,12 @@ import { useAuth } from '@/stores/auth';
 
 const queryClient = new QueryClient();
 
+// Role-based access is enforced with Redirect guards inside each group's
+// layout (expo-router 4 has no Stack.Protected). The root layout only shows
+// a splash until the auth store has restored the session.
 export default function RootLayout() {
   const initialized = useAuth((s) => s.initialized);
   const session = useAuth((s) => s.session);
-  const role = useAuth((s) => s.role);
   const contextLoading = useAuth((s) => s.contextLoading);
 
   useEffect(() => {
@@ -28,25 +30,11 @@ export default function RootLayout() {
     );
   }
 
-  // Role-based route guards: employees get the employee app,
-  // managers/admins get the manager app, everyone else gets auth.
-  const showAuth = !session || role === null;
-
   return (
     <SafeAreaProvider>
       <QueryClientProvider client={queryClient}>
         <StatusBar style="dark" />
-        <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Protected guard={showAuth}>
-            <Stack.Screen name="(auth)" />
-          </Stack.Protected>
-          <Stack.Protected guard={role === 'employee'}>
-            <Stack.Screen name="(employee)" />
-          </Stack.Protected>
-          <Stack.Protected guard={role === 'manager' || role === 'admin'}>
-            <Stack.Screen name="(manager)" />
-          </Stack.Protected>
-        </Stack>
+        <Stack screenOptions={{ headerShown: false }} />
       </QueryClientProvider>
     </SafeAreaProvider>
   );

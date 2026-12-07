@@ -1,7 +1,30 @@
-import { Tabs } from 'expo-router';
+import { Redirect, Tabs } from 'expo-router';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { colors } from '@/lib/theme';
+import { useAuth } from '@/stores/auth';
 
+// Redirect guard: expo-router 4 has no Stack.Protected, so each group layout
+// checks the auth store itself before rendering its tabs.
 export default function EmployeeLayout() {
+  const initialized = useAuth((s) => s.initialized);
+  const session = useAuth((s) => s.session);
+  const role = useAuth((s) => s.role);
+  const contextLoading = useAuth((s) => s.contextLoading);
+
+  if (!initialized || (session && contextLoading)) {
+    return (
+      <View style={styles.splash}>
+        <ActivityIndicator size="large" color={colors.primary} />
+      </View>
+    );
+  }
+  if (!session || role === null) {
+    return <Redirect href="/login" />;
+  }
+  if (role !== 'employee') {
+    return <Redirect href="/home" />;
+  }
+
   return (
     <Tabs
       screenOptions={{
@@ -22,3 +45,12 @@ export default function EmployeeLayout() {
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  splash: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.background,
+  },
+});
